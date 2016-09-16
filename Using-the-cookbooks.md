@@ -4,7 +4,7 @@ This section describes how to install and use Chake gem, a handler for Chef, to 
 
 ## Configuring workstation
 
-Workstation is where you'll create and run the cookbooks. You must have some packages and tricks to be able to use Chake. We'll describe here how to install, but you can check it at the [Chake's official repository](https://github.com/terceiro/chake)
+The workstation is where you'll create and run any cookbook. You must have some packages and tricks to be able to use Chake. We'll describe here how to install, but you can check it out at [Chake's official repository](https://github.com/terceiro/chake)
 
 #### Chake install
 
@@ -14,12 +14,12 @@ gem install chake
 
 #### Generating SSH keys
 
-The workstation's user must have pair of keys. If you already have, skip this section.  
+The workstation's user must have a pair of keys. If you already have, skip this section.  
 ```bash
 ssh-keygen
 ```
-Then fill out the script questions.  
-Now you have a pair of keys on `~/.ssh` folder. It will be necessary for remotelly access the server without typing password.
+Then fill out the script questions.
+Now you have a pair of keys on `~/.ssh` folder. It will be necessary to remotely access the server without typing your password.
 
 #### Clone this repo
 ```bash
