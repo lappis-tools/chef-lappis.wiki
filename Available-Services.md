@@ -1,5 +1,3 @@
-# Available Services
-
 ## New provided services
 
 LAPPIS infrastructure provides a serie of services that can be used from inside or outside the lab. Actually, we count with several applications available under our new main domain [lappis.rocks](https://lappis.rocks) they are:
