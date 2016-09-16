@@ -4,4 +4,4 @@ Here we will present you how to work with LAPPIS's DevOps tools and how our netw
 
 If you are here only to know what services are available to you at LAPPIS's infra today, check out the page [Available Services](https://github.com/lappis-tools/chef-lappis/wiki/Available-Services). There you will find a description of each service provided under our infrastructure.
 
-If you are new to our DevOps team, you will need to configure your environment and understand how our network is setup. Follow [this page](https://github.com/lappis-tools/chef-lappis/wiki/Using-the-cookbooks) to get started.
+If you are new to our DevOps team, you will need to configure your environment and understand how our network is setup. Follow "[Using the cookbooks](https://github.com/lappis-tools/chef-lappis/wiki/Using-the-cookbooks)" to get started.
