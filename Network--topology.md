@@ -1,6 +1,3 @@
-## Network machines
-todo
-
 ## Physical Topology
 Our physical topology is configured as follows
 
@@ -8,3 +5,14 @@ Our physical topology is configured as follows
 
 ## Logical Topology
 todo
+
+## Network machines
+
+Our logical network counts with the following machines:
+ - Squid: Proxy cache machine.
+ - Services: LAPPIS's common workspace.
+ - Firewall: firewall and redirect rules.
+ - Backup-lappis: FGA's Portal backups machine.
+ - DNS: Letsencrypt and Nginx machine.
+ - Portal-fga: FGA's homologation Portal.
+ ... TODO
