@@ -29,4 +29,46 @@ git clone https://github.com/lappis-tools/chef-lappis.git
 We will explain how to use cookbooks later, now we have to configure the servers where the recipes will run.
 
 ## Configuring servers
-TO DO
+
+The servers will be the place where Chef will run the specified cookbooks. Chake requires some configurations to access and run some commands inside the servers across ssh connection.  
+
+Inside the virtual machine run the following commands
+
+#### Create user
+We use a common user named as lappis, so we have to create it first. Run as root.
+```bash
+adduser lappis
+```
+
+Skip the script's questions typing ```enter```
+
+Add a passphrase to user lappis 
+```bash
+passwd lappis
+```
+
+#### Permissions for user lappis
+
+User lappis must be a super user and the system should not ask for his passphrase when executing sudo commands.
+
+```bash
+cat >> /etc/sudoers << EOT
+lappis ALL=(ALL) NOPASSWD:ALL
+EOT
+```
+
+#### Only for RedHat like systems
+
+You must comment requiretty at ```/etc/sudoers``` 
+```bash
+sed -i.bak 's/^\(Defaults\s*requiretty\)/#\1/' /etc/sudoers
+```
+
+#### Authorize workspace's lappis user to connect via ssh without typing passphrase
+Into the workstation with lappis user, use the command ```ssh-copy-id``` to transfer its public key to the server virtual machine.
+
+```bash
+ssh-copy-id <virtual-machine-ip>
+```
+
+Type the passphrase for the user lappis of the virtual machine.
