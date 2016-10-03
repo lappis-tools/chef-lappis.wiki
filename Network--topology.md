@@ -2,7 +2,9 @@
 todo
 
 ## Physical Topology
-todo
+Our physical topology is configured as follows
+
+
 
 ## Logical Topology
 todo
