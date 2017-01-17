@@ -71,4 +71,35 @@ Into the workstation with lappis user, use the command ```ssh-copy-id``` to tran
 ssh-copy-id <virtual-machine-ip>
 ```
 
-Type the passphrase for the user lappis of the virtual machine.
+Type the passphrase for the user lappis of the virtual machine.To check if passwordless ssh is working for all machines, run:
+
+```bash
+rake check
+```
+
+If you want to login in a specific machine, run:
+
+```bash
+rake login:<machine_name>
+```
+
+#### Applying recipes to specific machine
+
+On the lappis-chef project folder, run:
+
+```bash
+rake apply:<machine_name>
+```
+
+This will list all possible recipes to run on that machine. After that just type the recipe name, as show bellow 
+
+```bash
+chat::rocketchat
+```
+
+If you want to run all recipes, run:
+
+```bash
+rake converge
+```
+
