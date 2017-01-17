@@ -91,7 +91,7 @@ On the lappis-chef project folder, run:
 rake apply:<machine_name>
 ```
 
-This will list all possible recipes to run on that machine. After that just type the recipe name, as show bellow 
+This will list all possible recipes to run on that machine. After that just type the recipe name, as show below 
 
 ```bash
 chat::rocketchat
