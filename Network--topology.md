@@ -23,42 +23,78 @@ A FreeBSD machine is configured like a modem and a optical cable provides the in
 
 ## Network machine
 
-Our logical network counts with the following machines:
+Our logical network counts with the following machines:  
  - Squid: Proxy cache machine.  
    Stores some EPEL packages required by CentOS and other RedHat based OS's.  
    [Squid documentation](http://www.squid-cache.org/)
 
- - Services: LAPPIS's common workspace.
+ - Services: LAPPIS's common workspace.  
    Acts like Chake workspace and users central.
 
- - Firewall: firewall and redirect rules.
+ - Firewall: firewall and redirect rules.  
    Defines security policies for external access and provides accessibility to some internal VM's across external network.
 
  - Backup-lappis: FGA's Portal backups machine.  
    Stores daily backups of FGA's Portal.
 
- - Reverse Proxy: Letsencrypt and Nginx machine.
+ - Reverse Proxy: Letsencrypt and Nginx machine.  
    Redirects access to lappis.rocks subdomains and provides security Letsencrypt certificate for the services.
 
- - Homologa-Portal-fga: FGA's homologation Portal.
+ - Homologa-Portal-fga: FGA's homologation Portal.  
    Used to test new features before deploying.
 
- - Boca: Boca service machine.
-   Provides Boca service used for competitive programming.
-   [Boca documentation](https://www.ime.usp.br/~cassio/boca/)
-   [LAPPIS boca](https://boca.lappis.rocks)
+ - Boca: Boca service machine.  
+   Provides Boca service used for competitive programming.  
+   [Boca documentation](https://www.ime.usp.br/~cassio/boca/)  
+   [LAPPIS boca](https://boca.lappis.rocks)  
 
- - Rocket chat: Rocket chat service machine.
+ - Rocket chat: Rocket chat service machine.  
    Provides Rochet chat service used for communication between LAPPIS coders.  
    [Rocket chat site](https://rocket.chat/)  
    [LAPPIS Rocket chat](https://chat.lappis.rocks)  
   
- - CodeSchool: Code School service machine
+ - CodeSchool: Code School service machine.  
    A code academy to learning programming.  
    [CodeSchool repository](https://github.com/fabiommendes/codeschool)  
    [LAPPIS CodeSchool](https://codeschool.lappis.rocks)  
 
- - Moodle-CB: Moodle-CB service machine
+ - Moodle-CB: Moodle-CB service machine.  
    Open source platform to help basic computation classes at Unb-gama.  
    [Moodle documentation](https://moodle.org/?lang=pt_br)  
    [LAPPIS Moodle-CB](https://moodle.lappis.rocks)
+
+## Automatization 
+
+### Script to boot VM's
+
+There are a problem with OpenNebula 12.01: The virtual machines when hosts start, stay in UNKNOWN or POWEROFF mode. To resolve this problem we created a script to test the connection with servers and restart the virtual machines on each OpenNebula node.  
+It contains six steps: 
+ - Wait for OpenNebula's hosts starting;
+ - Restart all virtual machines;
+ - Wait for Service's initialization;
+ - Execute Service's command by ssh to define external routes inside virtual machines;
+ - Wait for Firewall's initialization;
+ - Execute Firewall's script to setup IPTABLES rules;
+
+It is located at `/var/lib/one/remotes` at OpenNebula's SunsStone machine.
+
+### Script to setup External Routes
+
+We need to define a route to turn some virtual machines externally accessible on each of them. For this we created a script that is installed on services and can be executed by the following commands:  
+```bash
+uproute test #to test 
+uproute route #to set routes
+```
+This script is executed automatically after each OpenNebula's Sunstone restarting by the initialization script.  
+
+To configure the virtual machines that will be externally accessible you must add it's name and IP at the configuration file before setup routes. This file is located at `/etc/lappis.conf/routes.conf` at Service machine.  
+
+To install or update the script run:
+```bash
+sudo ./install.sh
+```
+This script is located at `chef-lappis/scripts/services/routes-controller`
+
+### Firewall's script
+This script execute some IPTABLES commands to setup a LAPPIS security policies to the external access of our services. This script is automatically executed after each OpenNebula's Sunstone restarting by the initialization script.  
+This script is located at `/etc/iptables.up.rules` at Firewall machine.
